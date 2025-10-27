@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smarter Study Tracker | Pure PHP API</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+
+    <div id="app-container">
+
+        <button id="theme-toggle" class="btn-theme-toggle" aria-label="Toggle Dark/Light Mode">
+            <i class="fas fa-moon"></i>
+        </button>
+
+        <section id="auth-page" class="auth-container card-panel">
+            <div id="auth-content">
+                <div class="logo-header">
+                    <i class="fas fa-book-open fa-2x logo-icon"></i>
+                    <h2>Smarter Study Tracker</h2>
+                    <p>Unlock your learning potential with a clean API.</p>
+                </div>
+                
+                <div class="message-box" id="auth-message"></div>
+                
+                <form id="login-form" class="auth-form-card">
+                    <h3><i class="fas fa-sign-in-alt"></i> User Login</h3>
+                    <input type="email" id="login-email" placeholder="Email Address" required>
+                    <input type="password" id="login-password" placeholder="Secure Password" required>
+                    <div class="spinner" id="login-spinner"></div>
+                    <button type="submit" class="btn btn-primary btn-block">Log In</button>
+                    <p class="auth-switch-text">
+                        Don't have an account? <a href="#" id="show-register-btn">Sign Up Here</a>
+                    </p>
+                </form>
+
+                <form id="register-form" style="display: none;" class="auth-form-card">
+                    <h3><i class="fas fa-user-plus"></i> Create Account</h3>
+                    <input type="text" id="register-name" placeholder="Full Name" required>
+                    <input type="email" id="register-email" placeholder="Email Address" required>
+                    <input type="password" id="register-password" placeholder="Choose a Password" required>
+                    <div class="spinner" id="register-spinner"></div>
+                    <button type="submit" class="btn btn-primary btn-block">Register</button>
+                    <p class="auth-switch-text">
+                        Already have an account? <a href="#" id="show-login-btn">Log In</a>
+                    </p>
+                </form>
+            </div>
+        </section>
+
+        <section id="dashboard-page" class="dashboard-layout">
+            <header class="header card-panel">
+                <div class="header-content">
+                    <h1 class="app-title"><i class="fas fa-chart-line"></i> Dashboard</h1>
+                    <p id="welcome-message">Hello, <span id="user-name-display">User</span>! Let's get to work.</p>
+                </div>
+                <nav class="header-nav">
+                    <button id="add-topic-btn" class="btn btn-primary animated-btn"><i class="fas fa-plus"></i> Add New Topic</button>
+                    <button id="logout-btn" class="btn btn-secondary animated-btn"><i class="fas fa-sign-out-alt"></i> Logout</button>
+                </nav>
+            </header>
+
+            <div class="dashboard-content">
+                <div class="message-box" id="dashboard-message"></div>
+                <div class="spinner" id="topics-spinner"></div>
+                
+                <div class="topic-list-container" id="topics-list">
+                    <div id="no-topics-message" class="empty-state">
+                        <i class="fas fa-lightbulb fa-3x"></i>
+                        <p>Hakuna topics zilizopatikana. Anza kwa kuongeza lengo lako la kwanza la kujifunza!</p>
+                        <button class="btn btn-primary" onclick="document.getElementById('add-topic-btn').click()">Start Tracking</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </div>
+
+    <div id="topic-modal" class="modal">
+        <div class="modal-content card-panel">
+            <div class="modal-header">
+                <h3 id="modal-title">Add New Topic</h3>
+                <button class="close-btn" aria-label="Close Modal">&times;</button>
+            </div>
+            <form id="topic-form">
+                <input type="hidden" id="topic-id">
+                <input type="text" id="topic-title" placeholder="Topic Title (e.g., PHP Frameworkless Routing)" required>
+                <textarea id="topic-description" placeholder="Detailed description of what you need to study..." rows="4"></textarea>
+                <label for="topic-status">Status:</label>
+                <select id="topic-status">
+                    <option value="To Do">To Do</option>
+                    <option value="In Progress">In Progress</option>
+                    <option value="Completed">Completed</option>
+                </select>
+                <div class="spinner" id="modal-spinner"></div>
+                <div class="modal-actions">
+                    <button type="button" class="btn btn-secondary animated-btn close-btn">Cancel</button>
+                    <button type="submit" class="btn btn-primary animated-btn" id="modal-submit-btn">Save Topic</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

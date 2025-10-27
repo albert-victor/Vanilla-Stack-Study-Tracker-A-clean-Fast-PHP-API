@@ -1,0 +1,393 @@
+/* frontend/style.css */
+
+/* --- 1. Root & Base Styles (Introducing Dark Mode support) --- */
+:root {
+    --primary-color: #4CAF50; /* Green */
+    --primary-dark: #388E3C;
+    --secondary-color: #2196F3; /* Blue */
+    --text-color: #333;
+    --bg-main: #eef2f5; /* Light background */
+    --card-bg: #ffffff;
+    --border-color: #ddd;
+    --danger-color: #f44336;
+    --success-color: #4CAF50;
+    --shadow-light: 0 4px 20px rgba(0, 0, 0, 0.05);
+    --shadow-hover: 0 8px 25px rgba(0, 0, 0, 0.15);
+    --border-radius: 12px;
+    --transition-fast: all 0.2s ease-out;
+    --transition-slow: all 0.5s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+/* Dark Mode Variables */
+.dark-mode {
+    --text-color: #e0e0e0;
+    --bg-main: #1e1e2f; /* Dark background */
+    --card-bg: #27293d;
+    --border-color: #3f4258;
+    --shadow-light: 0 4px 20px rgba(0, 0, 0, 0.2);
+    --shadow-hover: 0 8px 25px rgba(0, 0, 0, 0.4);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    background: var(--bg-main); /* Use variable for easy theme switch */
+    color: var(--text-color);
+    line-height: 1.6;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start; /* Start from the top */
+    padding-top: 50px;
+    transition: background-color var(--transition-slow);
+}
+
+/* Initial fade-in effect for the whole app */
+#app-container {
+    width: 100%;
+    max-width: 1400px; /* Wider for better dashboard look */
+    padding: 20px;
+    opacity: 0;
+    transform: translateY(20px);
+    animation: fadeInSlideUp 0.8s forwards;
+    position: relative; /* For theme toggle button */
+}
+
+@keyframes fadeInSlideUp {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* --- 2. Shared UI Components --- */
+
+.card-panel {
+    background-color: var(--card-bg);
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow-light);
+    padding: 30px;
+    transition: var(--transition-slow);
+    border: 1px solid var(--border-color); /* Added subtle border */
+}
+
+.auth-container {
+    max-width: 450px;
+    margin: 40px auto;
+}
+
+.logo-header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.logo-icon {
+    color: var(--primary-color);
+    animation: bounceIn 1s ease-out;
+}
+
+@keyframes bounceIn {
+    0% { transform: scale(0.1); opacity: 0; }
+    60% { transform: scale(1.2); opacity: 1; }
+    100% { transform: scale(1); }
+}
+
+h2 {
+    color: var(--primary-dark);
+    margin: 10px 0 5px;
+    transition: color var(--transition-slow);
+}
+
+.dark-mode h2 {
+    color: var(--primary-color);
+}
+
+/* Input Fields */
+input[type="text"],
+input[type="email"],
+input[type="password"],
+textarea,
+select {
+    width: 100%;
+    padding: 15px;
+    margin-bottom: 20px;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    font-size: 16px;
+    background-color: var(--bg-main);
+    color: var(--text-color);
+    transition: var(--transition-fast);
+}
+
+input:focus, textarea:focus, select:focus {
+    border-color: var(--primary-color);
+    background-color: var(--card-bg);
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(76, 175, 80, 0.3);
+}
+
+/* Buttons */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 12px 25px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 16px;
+    font-weight: 600;
+    transition: var(--transition-fast);
+    gap: 8px;
+}
+
+.btn-primary {
+    background-color: var(--primary-color);
+    color: white;
+}
+
+.btn-secondary {
+    background-color: #78909c; /* Blue Gray */
+    color: white;
+}
+
+.btn-danger {
+    background-color: var(--danger-color);
+    color: white;
+}
+
+.btn-block {
+    width: 100%;
+    margin-top: 10px;
+}
+
+.animated-btn:hover:not(:disabled) {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-hover);
+}
+
+/* Theme Toggle Button (New) */
+.btn-theme-toggle {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background-color: var(--card-bg);
+    border: 1px solid var(--border-color);
+    color: var(--text-color);
+    cursor: pointer;
+    z-index: 100;
+}
+
+/* --- 3. Dashboard Specific Styles (Cleaner Layout) --- */
+
+#dashboard-page {
+    display: none;
+    padding: 0;
+}
+
+.dashboard-layout {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 30px;
+}
+
+.app-title {
+    font-size: 1.8em;
+    font-weight: 700;
+    color: var(--primary-dark);
+}
+
+.header-content p {
+    color: #666;
+    margin-top: 5px;
+    transition: color var(--transition-slow);
+}
+
+.dark-mode .header-content p {
+    color: #b0b0b0;
+}
+
+.header-nav {
+    display: flex;
+    gap: 15px;
+}
+
+.topic-list-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 25px;
+    padding: 0 10px; /* Small padding inside dashboard content */
+}
+
+/* Topic Card Style (More prominent) */
+.topic-card {
+    position: relative;
+    padding: 25px;
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow-light);
+    background-color: var(--card-bg);
+    transition: var(--transition-fast);
+    overflow: hidden;
+    border-left: 5px solid var(--primary-color);
+    display: flex;
+    flex-direction: column;
+}
+
+.topic-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.05), rgba(0, 0, 0, 0.01));
+    z-index: 1;
+    pointer-events: none;
+    opacity: 0.5;
+}
+
+.topic-card:hover {
+    box-shadow: var(--shadow-hover);
+    transform: translateY(-5px);
+    border-left-color: var(--secondary-color);
+}
+
+.card-title {
+    font-size: 1.5em;
+    margin-bottom: 10px;
+    color: var(--primary-dark);
+    transition: color var(--transition-slow);
+}
+
+.dark-mode .card-title {
+    color: var(--primary-color);
+}
+
+.card-description {
+    color: #777;
+    margin-bottom: 15px;
+    max-height: 70px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    line-height: 1.5;
+    transition: color var(--transition-slow);
+}
+
+/* Status Badges */
+.topic-status {
+    padding: 5px 10px;
+    border-radius: 20px;
+    font-size: 0.8em;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+.status-todo {
+    background-color: #ffcc80; /* Light Orange */
+    color: #e65100;
+}
+.status-inprogress {
+    background-color: #81d4fa; /* Light Cyan */
+    color: #01579b;
+}
+.status-completed {
+    background-color: #a5d6a7; /* Light Green */
+    color: #2e7d32;
+}
+
+/* Action Buttons within Card */
+.topic-actions .btn {
+    padding: 8px 12px;
+    margin-left: 8px;
+    font-size: 0.85em;
+}
+
+/* Empty State */
+.empty-state {
+    grid-column: 1 / -1; /* Span all columns */
+    text-align: center;
+    padding: 60px;
+    color: #999;
+    background-color: var(--bg-main);
+    border: 2px dashed var(--border-color);
+    border-radius: var(--border-radius);
+    margin-top: 20px;
+    transition: var(--transition-slow);
+}
+
+.empty-state i {
+    color: var(--secondary-color);
+    margin-bottom: 15px;
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0% { transform: scale(1); opacity: 0.8; }
+    50% { transform: scale(1.05); opacity: 1; }
+    100% { transform: scale(1); opacity: 0.8; }
+}
+
+/* --- 4. Modal (Slightly improved) --- */
+.modal {
+    /* ... existing modal styles ... */
+    backdrop-filter: blur(5px); /* Fancy background blur */
+}
+
+.modal-content {
+    /* Inherits card-panel styles */
+    max-width: 600px;
+    transform: scale(0.9);
+    opacity: 0;
+    transition: var(--transition-slow);
+}
+
+.modal.open .modal-content {
+    transform: scale(1);
+    opacity: 1;
+}
+
+/* --- 5. Responsive Adjustments --- */
+@media (max-width: 900px) {
+    .header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    .header-content {
+        margin-bottom: 15px;
+    }
+    .header-nav {
+        width: 100%;
+        justify-content: space-between;
+    }
+    .topic-list-container {
+        grid-template-columns: 1fr;
+    }
+}
+@media (max-width: 450px) {
+    .header-nav {
+        flex-direction: column;
+    }
+    .btn {
+        width: 100%;
+        margin-bottom: 10px;
+    }
+    .auth-container {
+        margin: 20px;
+        padding: 20px;
+    }
+}
